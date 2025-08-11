@@ -1,0 +1,992 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{F3EF1BEF-6B32-4483-A322-BAE58831750C}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>summarize_project</RootNamespace>
+    <AssemblyName>summarize_project</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44307</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ML\assets\css\bootstrap-extended.css" />
+    <Content Include="ML\assets\css\bootstrap.min.css" />
+    <Content Include="ML\assets\css\extra-icons.css" />
+    <Content Include="ML\assets\css\pace.min.css" />
+    <Content Include="ML\assets\fonts\boxicons.svg" />
+    <Content Include="ML\assets\fonts\LineIcons.svg" />
+    <Content Include="ML\assets\images\apps\01.png" />
+    <Content Include="ML\assets\images\apps\02.png" />
+    <Content Include="ML\assets\images\apps\03.png" />
+    <Content Include="ML\assets\images\apps\04.png" />
+    <Content Include="ML\assets\images\apps\05.png" />
+    <Content Include="ML\assets\images\apps\06.png" />
+    <Content Include="ML\assets\images\apps\07.png" />
+    <Content Include="ML\assets\images\apps\08.png" />
+    <Content Include="ML\assets\images\apps\09.png" />
+    <Content Include="ML\assets\images\apps\10.png" />
+    <Content Include="ML\assets\images\apps\11.png" />
+    <Content Include="ML\assets\images\apps\12.png" />
+    <Content Include="ML\assets\images\apps\13.png" />
+    <Content Include="ML\assets\images\apps\14.png" />
+    <Content Include="ML\assets\images\apps\17.png" />
+    <Content Include="ML\assets\images\apps\18.png" />
+    <Content Include="ML\assets\images\apps\19.png" />
+    <Content Include="ML\assets\images\apps\20.png" />
+    <Content Include="ML\assets\images\apps\apple.png" />
+    <Content Include="ML\assets\images\apps\behance.png" />
+    <Content Include="ML\assets\images\apps\gift-box-3.png" />
+    <Content Include="ML\assets\images\apps\party-popper.png" />
+    <Content Include="ML\assets\images\apps\paypal.png" />
+    <Content Include="ML\assets\images\apps\twitter-circle.png" />
+    <Content Include="ML\assets\images\auth\forgot-password1.png" />
+    <Content Include="ML\assets\images\auth\login1.png" />
+    <Content Include="ML\assets\images\auth\register1.png" />
+    <Content Include="ML\assets\images\auth\reset-password1.png" />
+    <Content Include="ML\assets\images\avatars\01.png" />
+    <Content Include="ML\assets\images\avatars\02.png" />
+    <Content Include="ML\assets\images\avatars\03.png" />
+    <Content Include="ML\assets\images\avatars\04.png" />
+    <Content Include="ML\assets\images\avatars\05.png" />
+    <Content Include="ML\assets\images\avatars\06.png" />
+    <Content Include="ML\assets\images\avatars\07.png" />
+    <Content Include="ML\assets\images\avatars\08.png" />
+    <Content Include="ML\assets\images\avatars\09.png" />
+    <Content Include="ML\assets\images\avatars\10.png" />
+    <Content Include="ML\assets\images\avatars\11.png" />
+    <Content Include="ML\assets\images\avatars\12.png" />
+    <Content Include="ML\assets\images\carousels\01.png" />
+    <Content Include="ML\assets\images\carousels\02.png" />
+    <Content Include="ML\assets\images\carousels\03.png" />
+    <Content Include="ML\assets\images\carousels\04.png" />
+    <Content Include="ML\assets\images\carousels\05.png" />
+    <Content Include="ML\assets\images\carousels\06.png" />
+    <Content Include="ML\assets\images\carousels\07.png" />
+    <Content Include="ML\assets\images\carousels\08.png" />
+    <Content Include="ML\assets\images\carousels\09.png" />
+    <Content Include="ML\assets\images\carousels\10.png" />
+    <Content Include="ML\assets\images\carousels\11.png" />
+    <Content Include="ML\assets\images\carousels\12.png" />
+    <Content Include="ML\assets\images\carousels\13.png" />
+    <Content Include="ML\assets\images\carousels\14.png" />
+    <Content Include="ML\assets\images\carousels\15.png" />
+    <Content Include="ML\assets\images\cat\01.png" />
+    <Content Include="ML\assets\images\cat\02.png" />
+    <Content Include="ML\assets\images\cat\03.png" />
+    <Content Include="ML\assets\images\cat\04.png" />
+    <Content Include="ML\assets\images\cat\05.png" />
+    <Content Include="ML\assets\images\cat\06.png" />
+    <Content Include="ML\assets\images\county\01.png" />
+    <Content Include="ML\assets\images\county\02.png" />
+    <Content Include="ML\assets\images\county\03.png" />
+    <Content Include="ML\assets\images\county\04.png" />
+    <Content Include="ML\assets\images\county\05.png" />
+    <Content Include="ML\assets\images\county\06.png" />
+    <Content Include="ML\assets\images\county\07.png" />
+    <Content Include="ML\assets\images\county\08.png" />
+    <Content Include="ML\assets\images\favicon-32x32.png" />
+    <Content Include="ML\assets\images\gallery\01.png" />
+    <Content Include="ML\assets\images\gallery\02.png" />
+    <Content Include="ML\assets\images\gallery\03.png" />
+    <Content Include="ML\assets\images\gallery\04.png" />
+    <Content Include="ML\assets\images\gallery\05.png" />
+    <Content Include="ML\assets\images\gallery\06.png" />
+    <Content Include="ML\assets\images\gallery\08.png" />
+    <Content Include="ML\assets\images\gallery\09.png" />
+    <Content Include="ML\assets\images\gallery\10.png" />
+    <Content Include="ML\assets\images\gallery\11.png" />
+    <Content Include="ML\assets\images\gallery\12.png" />
+    <Content Include="ML\assets\images\gallery\14.png" />
+    <Content Include="ML\assets\images\gallery\15.png" />
+    <Content Include="ML\assets\images\gallery\16.png" />
+    <Content Include="ML\assets\images\gallery\17.png" />
+    <Content Include="ML\assets\images\gallery\18.png" />
+    <Content Include="ML\assets\images\gallery\19.png" />
+    <Content Include="ML\assets\images\gallery\20.png" />
+    <Content Include="ML\assets\images\gallery\21.png" />
+    <Content Include="ML\assets\images\gallery\22.png" />
+    <Content Include="ML\assets\images\gallery\23.png" />
+    <Content Include="ML\assets\images\gallery\24.png" />
+    <Content Include="ML\assets\images\gallery\25.png" />
+    <Content Include="ML\assets\images\gallery\26.png" />
+    <Content Include="ML\assets\images\gallery\welcome-back-3.png" />
+    <Content Include="ML\assets\images\logo-icon.png" />
+    <Content Include="ML\assets\images\logo1.png" />
+    <Content Include="ML\assets\images\megaIcons\01.png" />
+    <Content Include="ML\assets\images\megaIcons\02.png" />
+    <Content Include="ML\assets\images\megaIcons\03.png" />
+    <Content Include="ML\assets\images\megaIcons\08.png" />
+    <Content Include="ML\assets\images\megaIcons\09.png" />
+    <Content Include="ML\assets\images\megaIcons\11.png" />
+    <Content Include="ML\assets\images\megaIcons\12.png" />
+    <Content Include="ML\assets\images\megaIcons\13.png" />
+    <Content Include="ML\assets\images\orders\01.png" />
+    <Content Include="ML\assets\images\orders\02.png" />
+    <Content Include="ML\assets\images\orders\03.png" />
+    <Content Include="ML\assets\images\orders\04.png" />
+    <Content Include="ML\assets\images\orders\05.png" />
+    <Content Include="ML\assets\images\orders\06.png" />
+    <Content Include="ML\assets\images\orders\07.png" />
+    <Content Include="ML\assets\images\orders\08.png" />
+    <Content Include="ML\assets\images\orders\09.png" />
+    <Content Include="ML\assets\images\projects\angular.png" />
+    <Content Include="ML\assets\images\projects\bootstrap.png" />
+    <Content Include="ML\assets\images\projects\django.png" />
+    <Content Include="ML\assets\images\projects\magento.png" />
+    <Content Include="ML\assets\images\projects\python.png" />
+    <Content Include="ML\assets\images\projects\react.png" />
+    <Content Include="ML\assets\images\projects\vue.png" />
+    <Content Include="ML\assets\images\top-products\01.png" />
+    <Content Include="ML\assets\images\top-products\02.png" />
+    <Content Include="ML\assets\images\top-products\03.png" />
+    <Content Include="ML\assets\images\top-products\04.png" />
+    <Content Include="ML\assets\images\top-products\05.png" />
+    <Content Include="ML\assets\images\top-products\06.png" />
+    <Content Include="ML\assets\images\top-products\07.png" />
+    <Content Include="ML\assets\js\bootstrap.bundle.min.js" />
+    <Content Include="ML\assets\js\dashboard1.js" />
+    <Content Include="ML\assets\js\dashboard2.js" />
+    <Content Include="ML\assets\js\data-widgets.js" />
+    <Content Include="ML\assets\js\jquery.min.js" />
+    <Content Include="ML\assets\js\main.js" />
+    <Content Include="ML\assets\js\pace.min.js" />
+    <Content Include="ML\assets\plugins\apexchart\apex-custom-chart.js" />
+    <Content Include="ML\assets\plugins\apexchart\apexcharts.min.js" />
+    <Content Include="ML\assets\plugins\bs-stepper\css\bs-stepper.css" />
+    <Content Include="ML\assets\plugins\bs-stepper\js\bs-stepper.min.js" />
+    <Content Include="ML\assets\plugins\bs-stepper\js\main.js" />
+    <Content Include="ML\assets\plugins\chartjs\js\chart.js" />
+    <Content Include="ML\assets\plugins\chartjs\js\chartjs-custom.js" />
+    <Content Include="ML\assets\plugins\datatable\css\dataTables.bootstrap5.min.css" />
+    <Content Include="ML\assets\plugins\datatable\js\dataTables.bootstrap5.min.js" />
+    <Content Include="ML\assets\plugins\datatable\js\jquery.dataTables.min.js" />
+    <Content Include="ML\assets\plugins\Drag-And-Drop\dist\imageuploadify.min.css" />
+    <Content Include="ML\assets\plugins\Drag-And-Drop\dist\imageuploadify.min.js" />
+    <Content Include="ML\assets\plugins\fancy-file-uploader\fancy_fileupload.css" />
+    <Content Include="ML\assets\plugins\fancy-file-uploader\fancy_microphone.png" />
+    <Content Include="ML\assets\plugins\fancy-file-uploader\fancy_okay.png" />
+    <Content Include="ML\assets\plugins\fancy-file-uploader\fancy_remove.png" />
+    <Content Include="ML\assets\plugins\fancy-file-uploader\fancy_upload.png" />
+    <Content Include="ML\assets\plugins\fancy-file-uploader\fancy_webcam.png" />
+    <Content Include="ML\assets\plugins\fancy-file-uploader\jquery.fancy-fileupload.js" />
+    <Content Include="ML\assets\plugins\fancy-file-uploader\jquery.fileupload.js" />
+    <Content Include="ML\assets\plugins\fancy-file-uploader\jquery.iframe-transport.js" />
+    <Content Include="ML\assets\plugins\fancy-file-uploader\jquery.ui.widget.js" />
+    <Content Include="ML\assets\plugins\form-repeater\repeater.js" />
+    <Content Include="ML\assets\plugins\fullcalendar\css\main.min.css" />
+    <Content Include="ML\assets\plugins\fullcalendar\js\main.min.js" />
+    <Content Include="ML\assets\plugins\gmaps\map-custom-script.js" />
+    <Content Include="ML\assets\plugins\input-tags\css\tagsinput.css" />
+    <Content Include="ML\assets\plugins\input-tags\js\tagsinput.js" />
+    <Content Include="ML\assets\plugins\metismenu\metisMenu.min.css" />
+    <Content Include="ML\assets\plugins\metismenu\metisMenu.min.js" />
+    <Content Include="ML\assets\plugins\metismenu\mm-vertical.css" />
+    <Content Include="ML\assets\plugins\notifications\css\lobibox.min.css" />
+    <Content Include="ML\assets\plugins\notifications\js\lobibox.min.js" />
+    <Content Include="ML\assets\plugins\notifications\js\notification-custom-script.js" />
+    <Content Include="ML\assets\plugins\notifications\js\notifications.min.js" />
+    <Content Include="ML\assets\plugins\peity\jquery.peity.min.js" />
+    <Content Include="ML\assets\plugins\perfect-scrollbar\css\perfect-scrollbar.css" />
+    <Content Include="ML\assets\plugins\perfect-scrollbar\js\perfect-scrollbar.js" />
+    <Content Include="ML\assets\plugins\select2\js\select2-custom.js" />
+    <Content Include="ML\assets\plugins\simplebar\css\simplebar.css" />
+    <Content Include="ML\assets\plugins\simplebar\js\simplebar.min.js" />
+    <Content Include="ML\assets\plugins\validation\jquery.validate.min.js" />
+    <Content Include="ML\assets\plugins\validation\validation-script.js" />
+    <Content Include="ML\assets\plugins\vectormap\jquery-jvectormap-2.0.2.css" />
+    <Content Include="ML\assets\plugins\vectormap\jquery-jvectormap-2.0.2.min.js" />
+    <Content Include="ML\assets\plugins\vectormap\jquery-jvectormap-au-mill.js" />
+    <Content Include="ML\assets\plugins\vectormap\jquery-jvectormap-in-mill.js" />
+    <Content Include="ML\assets\plugins\vectormap\jquery-jvectormap-uk-mill-en.js" />
+    <Content Include="ML\assets\plugins\vectormap\jquery-jvectormap-us-aea-en.js" />
+    <Content Include="ML\assets\plugins\vectormap\jquery-jvectormap-world-mill-en.js" />
+    <Content Include="ML\assets\plugins\vectormap\jvectormap.custom.js" />
+    <Content Include="ML\sass\blue-theme.css" />
+    <Content Include="ML\sass\bordered-theme.css" />
+    <Content Include="ML\sass\dark-theme.css" />
+    <Content Include="ML\sass\main.css" />
+    <Content Include="ML\sass\responsive.css" />
+    <Content Include="ML\sass\semi-dark.css" />
+    <Content Include="ML\add_articles.aspx" />
+    <Content Include="ML\add_summary.aspx" />
+    <Content Include="ML\add_upload.aspx" />
+    <Content Include="ML\upd_articles.aspx" />
+    <Content Include="ML\upd_summary.aspx" />
+    <Content Include="ML\upd_upload.aspx" />
+    <Content Include="ML\view_articles.aspx" />
+    <Content Include="ML\view_summary.aspx" />
+    <Content Include="ML\view_upload.aspx" />
+    <Content Include="ML\view_feedback.aspx" />
+    <Content Include="public_users\assets\css\bootstrap-extended.css" />
+    <Content Include="public_users\assets\css\bootstrap.min.css" />
+    <Content Include="public_users\assets\css\extra-icons.css" />
+    <Content Include="public_users\assets\css\pace.min.css" />
+    <Content Include="public_users\assets\fonts\boxicons.svg" />
+    <Content Include="public_users\assets\fonts\LineIcons.svg" />
+    <Content Include="public_users\assets\images\apps\01.png" />
+    <Content Include="public_users\assets\images\apps\02.png" />
+    <Content Include="public_users\assets\images\apps\03.png" />
+    <Content Include="public_users\assets\images\apps\04.png" />
+    <Content Include="public_users\assets\images\apps\05.png" />
+    <Content Include="public_users\assets\images\apps\06.png" />
+    <Content Include="public_users\assets\images\apps\07.png" />
+    <Content Include="public_users\assets\images\apps\08.png" />
+    <Content Include="public_users\assets\images\apps\09.png" />
+    <Content Include="public_users\assets\images\apps\10.png" />
+    <Content Include="public_users\assets\images\apps\11.png" />
+    <Content Include="public_users\assets\images\apps\12.png" />
+    <Content Include="public_users\assets\images\apps\13.png" />
+    <Content Include="public_users\assets\images\apps\14.png" />
+    <Content Include="public_users\assets\images\apps\17.png" />
+    <Content Include="public_users\assets\images\apps\18.png" />
+    <Content Include="public_users\assets\images\apps\19.png" />
+    <Content Include="public_users\assets\images\apps\20.png" />
+    <Content Include="public_users\assets\images\apps\apple.png" />
+    <Content Include="public_users\assets\images\apps\behance.png" />
+    <Content Include="public_users\assets\images\apps\gift-box-3.png" />
+    <Content Include="public_users\assets\images\apps\party-popper.png" />
+    <Content Include="public_users\assets\images\apps\paypal.png" />
+    <Content Include="public_users\assets\images\apps\twitter-circle.png" />
+    <Content Include="public_users\assets\images\auth\forgot-password1.png" />
+    <Content Include="public_users\assets\images\auth\login1.png" />
+    <Content Include="public_users\assets\images\auth\register1.png" />
+    <Content Include="public_users\assets\images\auth\reset-password1.png" />
+    <Content Include="public_users\assets\images\avatars\01.png" />
+    <Content Include="public_users\assets\images\avatars\02.png" />
+    <Content Include="public_users\assets\images\avatars\03.png" />
+    <Content Include="public_users\assets\images\avatars\04.png" />
+    <Content Include="public_users\assets\images\avatars\05.png" />
+    <Content Include="public_users\assets\images\avatars\06.png" />
+    <Content Include="public_users\assets\images\avatars\07.png" />
+    <Content Include="public_users\assets\images\avatars\08.png" />
+    <Content Include="public_users\assets\images\avatars\09.png" />
+    <Content Include="public_users\assets\images\avatars\10.png" />
+    <Content Include="public_users\assets\images\avatars\11.png" />
+    <Content Include="public_users\assets\images\avatars\12.png" />
+    <Content Include="public_users\assets\images\carousels\01.png" />
+    <Content Include="public_users\assets\images\carousels\02.png" />
+    <Content Include="public_users\assets\images\carousels\03.png" />
+    <Content Include="public_users\assets\images\carousels\04.png" />
+    <Content Include="public_users\assets\images\carousels\05.png" />
+    <Content Include="public_users\assets\images\carousels\06.png" />
+    <Content Include="public_users\assets\images\carousels\07.png" />
+    <Content Include="public_users\assets\images\carousels\08.png" />
+    <Content Include="public_users\assets\images\carousels\09.png" />
+    <Content Include="public_users\assets\images\carousels\10.png" />
+    <Content Include="public_users\assets\images\carousels\11.png" />
+    <Content Include="public_users\assets\images\carousels\12.png" />
+    <Content Include="public_users\assets\images\carousels\13.png" />
+    <Content Include="public_users\assets\images\carousels\14.png" />
+    <Content Include="public_users\assets\images\carousels\15.png" />
+    <Content Include="public_users\assets\images\cat\01.png" />
+    <Content Include="public_users\assets\images\cat\02.png" />
+    <Content Include="public_users\assets\images\cat\03.png" />
+    <Content Include="public_users\assets\images\cat\04.png" />
+    <Content Include="public_users\assets\images\cat\05.png" />
+    <Content Include="public_users\assets\images\cat\06.png" />
+    <Content Include="public_users\assets\images\county\01.png" />
+    <Content Include="public_users\assets\images\county\02.png" />
+    <Content Include="public_users\assets\images\county\03.png" />
+    <Content Include="public_users\assets\images\county\04.png" />
+    <Content Include="public_users\assets\images\county\05.png" />
+    <Content Include="public_users\assets\images\county\06.png" />
+    <Content Include="public_users\assets\images\county\07.png" />
+    <Content Include="public_users\assets\images\county\08.png" />
+    <Content Include="public_users\assets\images\favicon-32x32.png" />
+    <Content Include="public_users\assets\images\gallery\01.png" />
+    <Content Include="public_users\assets\images\gallery\02.png" />
+    <Content Include="public_users\assets\images\gallery\03.png" />
+    <Content Include="public_users\assets\images\gallery\04.png" />
+    <Content Include="public_users\assets\images\gallery\05.png" />
+    <Content Include="public_users\assets\images\gallery\06.png" />
+    <Content Include="public_users\assets\images\gallery\08.png" />
+    <Content Include="public_users\assets\images\gallery\09.png" />
+    <Content Include="public_users\assets\images\gallery\10.png" />
+    <Content Include="public_users\assets\images\gallery\11.png" />
+    <Content Include="public_users\assets\images\gallery\12.png" />
+    <Content Include="public_users\assets\images\gallery\14.png" />
+    <Content Include="public_users\assets\images\gallery\15.png" />
+    <Content Include="public_users\assets\images\gallery\16.png" />
+    <Content Include="public_users\assets\images\gallery\17.png" />
+    <Content Include="public_users\assets\images\gallery\18.png" />
+    <Content Include="public_users\assets\images\gallery\19.png" />
+    <Content Include="public_users\assets\images\gallery\20.png" />
+    <Content Include="public_users\assets\images\gallery\21.png" />
+    <Content Include="public_users\assets\images\gallery\22.png" />
+    <Content Include="public_users\assets\images\gallery\23.png" />
+    <Content Include="public_users\assets\images\gallery\24.png" />
+    <Content Include="public_users\assets\images\gallery\25.png" />
+    <Content Include="public_users\assets\images\gallery\26.png" />
+    <Content Include="public_users\assets\images\gallery\welcome-back-3.png" />
+    <Content Include="public_users\assets\images\logo-icon.png" />
+    <Content Include="public_users\assets\images\logo1.png" />
+    <Content Include="public_users\assets\images\megaIcons\01.png" />
+    <Content Include="public_users\assets\images\megaIcons\02.png" />
+    <Content Include="public_users\assets\images\megaIcons\03.png" />
+    <Content Include="public_users\assets\images\megaIcons\08.png" />
+    <Content Include="public_users\assets\images\megaIcons\09.png" />
+    <Content Include="public_users\assets\images\megaIcons\11.png" />
+    <Content Include="public_users\assets\images\megaIcons\12.png" />
+    <Content Include="public_users\assets\images\megaIcons\13.png" />
+    <Content Include="public_users\assets\images\orders\01.png" />
+    <Content Include="public_users\assets\images\orders\02.png" />
+    <Content Include="public_users\assets\images\orders\03.png" />
+    <Content Include="public_users\assets\images\orders\04.png" />
+    <Content Include="public_users\assets\images\orders\05.png" />
+    <Content Include="public_users\assets\images\orders\06.png" />
+    <Content Include="public_users\assets\images\orders\07.png" />
+    <Content Include="public_users\assets\images\orders\08.png" />
+    <Content Include="public_users\assets\images\orders\09.png" />
+    <Content Include="public_users\assets\images\projects\angular.png" />
+    <Content Include="public_users\assets\images\projects\bootstrap.png" />
+    <Content Include="public_users\assets\images\projects\django.png" />
+    <Content Include="public_users\assets\images\projects\magento.png" />
+    <Content Include="public_users\assets\images\projects\python.png" />
+    <Content Include="public_users\assets\images\projects\react.png" />
+    <Content Include="public_users\assets\images\projects\vue.png" />
+    <Content Include="public_users\assets\images\top-products\01.png" />
+    <Content Include="public_users\assets\images\top-products\02.png" />
+    <Content Include="public_users\assets\images\top-products\03.png" />
+    <Content Include="public_users\assets\images\top-products\04.png" />
+    <Content Include="public_users\assets\images\top-products\05.png" />
+    <Content Include="public_users\assets\images\top-products\06.png" />
+    <Content Include="public_users\assets\images\top-products\07.png" />
+    <Content Include="public_users\assets\js\bootstrap.bundle.min.js" />
+    <Content Include="public_users\assets\js\dashboard1.js" />
+    <Content Include="public_users\assets\js\dashboard2.js" />
+    <Content Include="public_users\assets\js\data-widgets.js" />
+    <Content Include="public_users\assets\js\jquery.min.js" />
+    <Content Include="public_users\assets\js\main.js" />
+    <Content Include="public_users\assets\js\pace.min.js" />
+    <Content Include="public_users\assets\plugins\apexchart\apex-custom-chart.js" />
+    <Content Include="public_users\assets\plugins\apexchart\apexcharts.min.js" />
+    <Content Include="public_users\assets\plugins\bs-stepper\css\bs-stepper.css" />
+    <Content Include="public_users\assets\plugins\bs-stepper\js\bs-stepper.min.js" />
+    <Content Include="public_users\assets\plugins\bs-stepper\js\main.js" />
+    <Content Include="public_users\assets\plugins\chartjs\js\chart.js" />
+    <Content Include="public_users\assets\plugins\chartjs\js\chartjs-custom.js" />
+    <Content Include="public_users\assets\plugins\datatable\css\dataTables.bootstrap5.min.css" />
+    <Content Include="public_users\assets\plugins\datatable\js\dataTables.bootstrap5.min.js" />
+    <Content Include="public_users\assets\plugins\datatable\js\jquery.dataTables.min.js" />
+    <Content Include="public_users\assets\plugins\Drag-And-Drop\dist\imageuploadify.min.css" />
+    <Content Include="public_users\assets\plugins\Drag-And-Drop\dist\imageuploadify.min.js" />
+    <Content Include="public_users\assets\plugins\fancy-file-uploader\fancy_fileupload.css" />
+    <Content Include="public_users\assets\plugins\fancy-file-uploader\fancy_microphone.png" />
+    <Content Include="public_users\assets\plugins\fancy-file-uploader\fancy_okay.png" />
+    <Content Include="public_users\assets\plugins\fancy-file-uploader\fancy_remove.png" />
+    <Content Include="public_users\assets\plugins\fancy-file-uploader\fancy_upload.png" />
+    <Content Include="public_users\assets\plugins\fancy-file-uploader\fancy_webcam.png" />
+    <Content Include="public_users\assets\plugins\fancy-file-uploader\jquery.fancy-fileupload.js" />
+    <Content Include="public_users\assets\plugins\fancy-file-uploader\jquery.fileupload.js" />
+    <Content Include="public_users\assets\plugins\fancy-file-uploader\jquery.iframe-transport.js" />
+    <Content Include="public_users\assets\plugins\fancy-file-uploader\jquery.ui.widget.js" />
+    <Content Include="public_users\assets\plugins\form-repeater\repeater.js" />
+    <Content Include="public_users\assets\plugins\fullcalendar\css\main.min.css" />
+    <Content Include="public_users\assets\plugins\fullcalendar\js\main.min.js" />
+    <Content Include="public_users\assets\plugins\gmaps\map-custom-script.js" />
+    <Content Include="public_users\assets\plugins\input-tags\css\tagsinput.css" />
+    <Content Include="public_users\assets\plugins\input-tags\js\tagsinput.js" />
+    <Content Include="public_users\assets\plugins\metismenu\metisMenu.min.css" />
+    <Content Include="public_users\assets\plugins\metismenu\metisMenu.min.js" />
+    <Content Include="public_users\assets\plugins\metismenu\mm-vertical.css" />
+    <Content Include="public_users\assets\plugins\notifications\css\lobibox.min.css" />
+    <Content Include="public_users\assets\plugins\notifications\js\lobibox.min.js" />
+    <Content Include="public_users\assets\plugins\notifications\js\notification-custom-script.js" />
+    <Content Include="public_users\assets\plugins\notifications\js\notifications.min.js" />
+    <Content Include="public_users\assets\plugins\peity\jquery.peity.min.js" />
+    <Content Include="public_users\assets\plugins\perfect-scrollbar\css\perfect-scrollbar.css" />
+    <Content Include="public_users\assets\plugins\perfect-scrollbar\js\perfect-scrollbar.js" />
+    <Content Include="public_users\assets\plugins\select2\js\select2-custom.js" />
+    <Content Include="public_users\assets\plugins\simplebar\css\simplebar.css" />
+    <Content Include="public_users\assets\plugins\simplebar\js\simplebar.min.js" />
+    <Content Include="public_users\assets\plugins\validation\jquery.validate.min.js" />
+    <Content Include="public_users\assets\plugins\validation\validation-script.js" />
+    <Content Include="public_users\assets\plugins\vectormap\jquery-jvectormap-2.0.2.css" />
+    <Content Include="public_users\assets\plugins\vectormap\jquery-jvectormap-2.0.2.min.js" />
+    <Content Include="public_users\assets\plugins\vectormap\jquery-jvectormap-au-mill.js" />
+    <Content Include="public_users\assets\plugins\vectormap\jquery-jvectormap-in-mill.js" />
+    <Content Include="public_users\assets\plugins\vectormap\jquery-jvectormap-uk-mill-en.js" />
+    <Content Include="public_users\assets\plugins\vectormap\jquery-jvectormap-us-aea-en.js" />
+    <Content Include="public_users\assets\plugins\vectormap\jquery-jvectormap-world-mill-en.js" />
+    <Content Include="public_users\assets\plugins\vectormap\jvectormap.custom.js" />
+    <Content Include="public_users\sass\blue-theme.css" />
+    <Content Include="public_users\sass\bordered-theme.css" />
+    <Content Include="public_users\sass\dark-theme.css" />
+    <Content Include="public_users\sass\main.css" />
+    <Content Include="public_users\sass\responsive.css" />
+    <Content Include="public_users\sass\semi-dark.css" />
+    <Content Include="Transcript\app.js" />
+    <Content Include="Transcript\index.html" />
+    <Content Include="Transcript\style.css" />
+    <Content Include="User\assets\css\bootstrap-extended.css" />
+    <Content Include="User\assets\css\bootstrap.min.css" />
+    <Content Include="User\assets\css\extra-icons.css" />
+    <Content Include="User\assets\css\pace.min.css" />
+    <Content Include="User\assets\fonts\boxicons.svg" />
+    <Content Include="User\assets\fonts\LineIcons.svg" />
+    <Content Include="User\assets\images\apps\01.png" />
+    <Content Include="User\assets\images\apps\02.png" />
+    <Content Include="User\assets\images\apps\03.png" />
+    <Content Include="User\assets\images\apps\04.png" />
+    <Content Include="User\assets\images\apps\05.png" />
+    <Content Include="User\assets\images\apps\06.png" />
+    <Content Include="User\assets\images\apps\07.png" />
+    <Content Include="User\assets\images\apps\08.png" />
+    <Content Include="User\assets\images\apps\09.png" />
+    <Content Include="User\assets\images\apps\10.png" />
+    <Content Include="User\assets\images\apps\11.png" />
+    <Content Include="User\assets\images\apps\12.png" />
+    <Content Include="User\assets\images\apps\13.png" />
+    <Content Include="User\assets\images\apps\14.png" />
+    <Content Include="User\assets\images\apps\17.png" />
+    <Content Include="User\assets\images\apps\18.png" />
+    <Content Include="User\assets\images\apps\19.png" />
+    <Content Include="User\assets\images\apps\20.png" />
+    <Content Include="User\assets\images\apps\apple.png" />
+    <Content Include="User\assets\images\apps\behance.png" />
+    <Content Include="User\assets\images\apps\gift-box-3.png" />
+    <Content Include="User\assets\images\apps\party-popper.png" />
+    <Content Include="User\assets\images\apps\paypal.png" />
+    <Content Include="User\assets\images\apps\twitter-circle.png" />
+    <Content Include="User\assets\images\auth\forgot-password1.png" />
+    <Content Include="User\assets\images\auth\login1.png" />
+    <Content Include="User\assets\images\auth\register1.png" />
+    <Content Include="User\assets\images\auth\reset-password1.png" />
+    <Content Include="User\assets\images\avatars\01.png" />
+    <Content Include="User\assets\images\avatars\02.png" />
+    <Content Include="User\assets\images\avatars\03.png" />
+    <Content Include="User\assets\images\avatars\04.png" />
+    <Content Include="User\assets\images\avatars\05.png" />
+    <Content Include="User\assets\images\avatars\06.png" />
+    <Content Include="User\assets\images\avatars\07.png" />
+    <Content Include="User\assets\images\avatars\08.png" />
+    <Content Include="User\assets\images\avatars\09.png" />
+    <Content Include="User\assets\images\avatars\10.png" />
+    <Content Include="User\assets\images\avatars\11.png" />
+    <Content Include="User\assets\images\avatars\12.png" />
+    <Content Include="User\assets\images\carousels\01.png" />
+    <Content Include="User\assets\images\carousels\02.png" />
+    <Content Include="User\assets\images\carousels\03.png" />
+    <Content Include="User\assets\images\carousels\04.png" />
+    <Content Include="User\assets\images\carousels\05.png" />
+    <Content Include="User\assets\images\carousels\06.png" />
+    <Content Include="User\assets\images\carousels\07.png" />
+    <Content Include="User\assets\images\carousels\08.png" />
+    <Content Include="User\assets\images\carousels\09.png" />
+    <Content Include="User\assets\images\carousels\10.png" />
+    <Content Include="User\assets\images\carousels\11.png" />
+    <Content Include="User\assets\images\carousels\12.png" />
+    <Content Include="User\assets\images\carousels\13.png" />
+    <Content Include="User\assets\images\carousels\14.png" />
+    <Content Include="User\assets\images\carousels\15.png" />
+    <Content Include="User\assets\images\cat\01.png" />
+    <Content Include="User\assets\images\cat\02.png" />
+    <Content Include="User\assets\images\cat\03.png" />
+    <Content Include="User\assets\images\cat\04.png" />
+    <Content Include="User\assets\images\cat\05.png" />
+    <Content Include="User\assets\images\cat\06.png" />
+    <Content Include="User\assets\images\county\01.png" />
+    <Content Include="User\assets\images\county\02.png" />
+    <Content Include="User\assets\images\county\03.png" />
+    <Content Include="User\assets\images\county\04.png" />
+    <Content Include="User\assets\images\county\05.png" />
+    <Content Include="User\assets\images\county\06.png" />
+    <Content Include="User\assets\images\county\07.png" />
+    <Content Include="User\assets\images\county\08.png" />
+    <Content Include="User\assets\images\favicon-32x32.png" />
+    <Content Include="User\assets\images\gallery\01.png" />
+    <Content Include="User\assets\images\gallery\02.png" />
+    <Content Include="User\assets\images\gallery\03.png" />
+    <Content Include="User\assets\images\gallery\04.png" />
+    <Content Include="User\assets\images\gallery\05.png" />
+    <Content Include="User\assets\images\gallery\06.png" />
+    <Content Include="User\assets\images\gallery\08.png" />
+    <Content Include="User\assets\images\gallery\09.png" />
+    <Content Include="User\assets\images\gallery\10.png" />
+    <Content Include="User\assets\images\gallery\11.png" />
+    <Content Include="User\assets\images\gallery\12.png" />
+    <Content Include="User\assets\images\gallery\14.png" />
+    <Content Include="User\assets\images\gallery\15.png" />
+    <Content Include="User\assets\images\gallery\16.png" />
+    <Content Include="User\assets\images\gallery\17.png" />
+    <Content Include="User\assets\images\gallery\18.png" />
+    <Content Include="User\assets\images\gallery\19.png" />
+    <Content Include="User\assets\images\gallery\20.png" />
+    <Content Include="User\assets\images\gallery\21.png" />
+    <Content Include="User\assets\images\gallery\22.png" />
+    <Content Include="User\assets\images\gallery\23.png" />
+    <Content Include="User\assets\images\gallery\24.png" />
+    <Content Include="User\assets\images\gallery\25.png" />
+    <Content Include="User\assets\images\gallery\26.png" />
+    <Content Include="User\assets\images\gallery\welcome-back-3.png" />
+    <Content Include="User\assets\images\logo-icon.png" />
+    <Content Include="User\assets\images\logo1.png" />
+    <Content Include="User\assets\images\megaIcons\01.png" />
+    <Content Include="User\assets\images\megaIcons\02.png" />
+    <Content Include="User\assets\images\megaIcons\03.png" />
+    <Content Include="User\assets\images\megaIcons\08.png" />
+    <Content Include="User\assets\images\megaIcons\09.png" />
+    <Content Include="User\assets\images\megaIcons\11.png" />
+    <Content Include="User\assets\images\megaIcons\12.png" />
+    <Content Include="User\assets\images\megaIcons\13.png" />
+    <Content Include="User\assets\images\orders\01.png" />
+    <Content Include="User\assets\images\orders\02.png" />
+    <Content Include="User\assets\images\orders\03.png" />
+    <Content Include="User\assets\images\orders\04.png" />
+    <Content Include="User\assets\images\orders\05.png" />
+    <Content Include="User\assets\images\orders\06.png" />
+    <Content Include="User\assets\images\orders\07.png" />
+    <Content Include="User\assets\images\orders\08.png" />
+    <Content Include="User\assets\images\orders\09.png" />
+    <Content Include="User\assets\images\projects\angular.png" />
+    <Content Include="User\assets\images\projects\bootstrap.png" />
+    <Content Include="User\assets\images\projects\django.png" />
+    <Content Include="User\assets\images\projects\magento.png" />
+    <Content Include="User\assets\images\projects\python.png" />
+    <Content Include="User\assets\images\projects\react.png" />
+    <Content Include="User\assets\images\projects\vue.png" />
+    <Content Include="User\assets\images\top-products\01.png" />
+    <Content Include="User\assets\images\top-products\02.png" />
+    <Content Include="User\assets\images\top-products\03.png" />
+    <Content Include="User\assets\images\top-products\04.png" />
+    <Content Include="User\assets\images\top-products\05.png" />
+    <Content Include="User\assets\images\top-products\06.png" />
+    <Content Include="User\assets\images\top-products\07.png" />
+    <Content Include="User\assets\js\bootstrap.bundle.min.js" />
+    <Content Include="User\assets\js\dashboard1.js" />
+    <Content Include="User\assets\js\dashboard2.js" />
+    <Content Include="User\assets\js\data-widgets.js" />
+    <Content Include="User\assets\js\jquery.min.js" />
+    <Content Include="User\assets\js\main.js" />
+    <Content Include="User\assets\js\pace.min.js" />
+    <Content Include="User\assets\plugins\apexchart\apex-custom-chart.js" />
+    <Content Include="User\assets\plugins\apexchart\apexcharts.min.js" />
+    <Content Include="User\assets\plugins\bs-stepper\css\bs-stepper.css" />
+    <Content Include="User\assets\plugins\bs-stepper\js\bs-stepper.min.js" />
+    <Content Include="User\assets\plugins\bs-stepper\js\main.js" />
+    <Content Include="User\assets\plugins\chartjs\js\chart.js" />
+    <Content Include="User\assets\plugins\chartjs\js\chartjs-custom.js" />
+    <Content Include="User\assets\plugins\datatable\css\dataTables.bootstrap5.min.css" />
+    <Content Include="User\assets\plugins\datatable\js\dataTables.bootstrap5.min.js" />
+    <Content Include="User\assets\plugins\datatable\js\jquery.dataTables.min.js" />
+    <Content Include="User\assets\plugins\Drag-And-Drop\dist\imageuploadify.min.css" />
+    <Content Include="User\assets\plugins\Drag-And-Drop\dist\imageuploadify.min.js" />
+    <Content Include="User\assets\plugins\fancy-file-uploader\fancy_fileupload.css" />
+    <Content Include="User\assets\plugins\fancy-file-uploader\fancy_microphone.png" />
+    <Content Include="User\assets\plugins\fancy-file-uploader\fancy_okay.png" />
+    <Content Include="User\assets\plugins\fancy-file-uploader\fancy_remove.png" />
+    <Content Include="User\assets\plugins\fancy-file-uploader\fancy_upload.png" />
+    <Content Include="User\assets\plugins\fancy-file-uploader\fancy_webcam.png" />
+    <Content Include="User\assets\plugins\fancy-file-uploader\jquery.fancy-fileupload.js" />
+    <Content Include="User\assets\plugins\fancy-file-uploader\jquery.fileupload.js" />
+    <Content Include="User\assets\plugins\fancy-file-uploader\jquery.iframe-transport.js" />
+    <Content Include="User\assets\plugins\fancy-file-uploader\jquery.ui.widget.js" />
+    <Content Include="User\assets\plugins\form-repeater\repeater.js" />
+    <Content Include="User\assets\plugins\fullcalendar\css\main.min.css" />
+    <Content Include="User\assets\plugins\fullcalendar\js\main.min.js" />
+    <Content Include="User\assets\plugins\gmaps\map-custom-script.js" />
+    <Content Include="User\assets\plugins\input-tags\css\tagsinput.css" />
+    <Content Include="User\assets\plugins\input-tags\js\tagsinput.js" />
+    <Content Include="User\assets\plugins\metismenu\metisMenu.min.css" />
+    <Content Include="User\assets\plugins\metismenu\metisMenu.min.js" />
+    <Content Include="User\assets\plugins\metismenu\mm-vertical.css" />
+    <Content Include="User\assets\plugins\notifications\css\lobibox.min.css" />
+    <Content Include="User\assets\plugins\notifications\js\lobibox.min.js" />
+    <Content Include="User\assets\plugins\notifications\js\notification-custom-script.js" />
+    <Content Include="User\assets\plugins\notifications\js\notifications.min.js" />
+    <Content Include="User\assets\plugins\peity\jquery.peity.min.js" />
+    <Content Include="User\assets\plugins\perfect-scrollbar\css\perfect-scrollbar.css" />
+    <Content Include="User\assets\plugins\perfect-scrollbar\js\perfect-scrollbar.js" />
+    <Content Include="User\assets\plugins\select2\js\select2-custom.js" />
+    <Content Include="User\assets\plugins\simplebar\css\simplebar.css" />
+    <Content Include="User\assets\plugins\simplebar\js\simplebar.min.js" />
+    <Content Include="User\assets\plugins\validation\jquery.validate.min.js" />
+    <Content Include="User\assets\plugins\validation\validation-script.js" />
+    <Content Include="User\assets\plugins\vectormap\jquery-jvectormap-2.0.2.css" />
+    <Content Include="User\assets\plugins\vectormap\jquery-jvectormap-2.0.2.min.js" />
+    <Content Include="User\assets\plugins\vectormap\jquery-jvectormap-au-mill.js" />
+    <Content Include="User\assets\plugins\vectormap\jquery-jvectormap-in-mill.js" />
+    <Content Include="User\assets\plugins\vectormap\jquery-jvectormap-uk-mill-en.js" />
+    <Content Include="User\assets\plugins\vectormap\jquery-jvectormap-us-aea-en.js" />
+    <Content Include="User\assets\plugins\vectormap\jquery-jvectormap-world-mill-en.js" />
+    <Content Include="User\assets\plugins\vectormap\jvectormap.custom.js" />
+    <Content Include="User\project\app.js" />
+    <Content Include="User\project\style.css" />
+    <Content Include="User\sass\blue-theme.css" />
+    <Content Include="User\sass\bordered-theme.css" />
+    <Content Include="User\sass\dark-theme.css" />
+    <Content Include="User\sass\main.css" />
+    <Content Include="User\sass\responsive.css" />
+    <Content Include="User\sass\semi-dark.css" />
+    <Content Include="User\view_articles.aspx" />
+    <Content Include="User\view_feedback.aspx" />
+    <Content Include="User\view_summary.aspx" />
+    <Content Include="User\view_upload.aspx" />
+    <Content Include="User\upd_feedback.aspx" />
+    <Content Include="User\add_feedback.aspx" />
+    <Content Include="User\add_upload.aspx" />
+    <Content Include="public_users\Login.aspx" />
+    <Content Include="public_users\sign-up.aspx" />
+    <Content Include="User\transcripter.aspx" />
+    <Content Include="User\HOME.aspx" />
+    <Content Include="User\demo.aspx" />
+    <Content Include="User\feedback.aspx" />
+    <Content Include="User\viewfeedback.aspx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DB_conn\db_connection.cs" />
+    <Compile Include="ML\Site1.Master.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ML\Site1.Master.designer.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+    </Compile>
+    <Compile Include="ML\add_articles.aspx.cs">
+      <DependentUpon>add_articles.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ML\add_articles.aspx.designer.cs">
+      <DependentUpon>add_articles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ML\add_summary.aspx.cs">
+      <DependentUpon>add_summary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ML\add_summary.aspx.designer.cs">
+      <DependentUpon>add_summary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ML\add_upload.aspx.cs">
+      <DependentUpon>add_upload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ML\add_upload.aspx.designer.cs">
+      <DependentUpon>add_upload.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ML\upd_articles.aspx.cs">
+      <DependentUpon>upd_articles.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ML\upd_articles.aspx.designer.cs">
+      <DependentUpon>upd_articles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ML\upd_summary.aspx.cs">
+      <DependentUpon>upd_summary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ML\upd_summary.aspx.designer.cs">
+      <DependentUpon>upd_summary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ML\upd_upload.aspx.cs">
+      <DependentUpon>upd_upload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ML\upd_upload.aspx.designer.cs">
+      <DependentUpon>upd_upload.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ML\view_articles.aspx.cs">
+      <DependentUpon>view_articles.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ML\view_articles.aspx.designer.cs">
+      <DependentUpon>view_articles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ML\view_summary.aspx.cs">
+      <DependentUpon>view_summary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ML\view_summary.aspx.designer.cs">
+      <DependentUpon>view_summary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ML\view_upload.aspx.cs">
+      <DependentUpon>view_upload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ML\view_upload.aspx.designer.cs">
+      <DependentUpon>view_upload.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ML\view_feedback.aspx.cs">
+      <DependentUpon>view_feedback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ML\view_feedback.aspx.designer.cs">
+      <DependentUpon>view_feedback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\Site1.Master.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Site1.Master.designer.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+    </Compile>
+    <Compile Include="User\Site2.Master.cs">
+      <DependentUpon>Site2.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Site2.Master.designer.cs">
+      <DependentUpon>Site2.Master</DependentUpon>
+    </Compile>
+    <Compile Include="User\Site3.Master.cs">
+      <DependentUpon>Site3.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Site3.Master.designer.cs">
+      <DependentUpon>Site3.Master</DependentUpon>
+    </Compile>
+    <Compile Include="User\view_articles.aspx.cs">
+      <DependentUpon>view_articles.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\view_articles.aspx.designer.cs">
+      <DependentUpon>view_articles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\view_feedback.aspx.cs">
+      <DependentUpon>view_feedback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\view_feedback.aspx.designer.cs">
+      <DependentUpon>view_feedback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\view_summary.aspx.cs">
+      <DependentUpon>view_summary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\view_summary.aspx.designer.cs">
+      <DependentUpon>view_summary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\view_upload.aspx.cs">
+      <DependentUpon>view_upload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\view_upload.aspx.designer.cs">
+      <DependentUpon>view_upload.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\upd_feedback.aspx.cs">
+      <DependentUpon>upd_feedback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\upd_feedback.aspx.designer.cs">
+      <DependentUpon>upd_feedback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\add_feedback.aspx.cs">
+      <DependentUpon>add_feedback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\add_feedback.aspx.designer.cs">
+      <DependentUpon>add_feedback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\add_upload.aspx.cs">
+      <DependentUpon>add_upload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\add_upload.aspx.designer.cs">
+      <DependentUpon>add_upload.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="public_users\Site1.Master.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="public_users\Site1.Master.designer.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+    </Compile>
+    <Compile Include="public_users\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="public_users\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="public_users\sign-up.aspx.cs">
+      <DependentUpon>sign-up.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="public_users\sign-up.aspx.designer.cs">
+      <DependentUpon>sign-up.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\transcripter.aspx.cs">
+      <DependentUpon>transcripter.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\transcripter.aspx.designer.cs">
+      <DependentUpon>transcripter.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\HOME.aspx.cs">
+      <DependentUpon>HOME.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\HOME.aspx.designer.cs">
+      <DependentUpon>HOME.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\demo.aspx.cs">
+      <DependentUpon>demo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\demo.aspx.designer.cs">
+      <DependentUpon>demo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\feedback.aspx.cs">
+      <DependentUpon>feedback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\feedback.aspx.designer.cs">
+      <DependentUpon>feedback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\viewfeedback.aspx.cs">
+      <DependentUpon>viewfeedback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\viewfeedback.aspx.designer.cs">
+      <DependentUpon>viewfeedback.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="User\Site1.Master" />
+    <Content Include="ML\Site1.Master" />
+    <Content Include="ML\assets\fonts\boxicons.eot" />
+    <Content Include="ML\assets\fonts\boxicons.ttf" />
+    <Content Include="ML\assets\fonts\boxicons.woff" />
+    <Content Include="ML\assets\fonts\boxicons.woff2" />
+    <Content Include="ML\assets\fonts\LineIcons.eot" />
+    <Content Include="ML\assets\fonts\LineIcons.ttf" />
+    <Content Include="ML\assets\fonts\LineIcons.woff" />
+    <Content Include="ML\assets\fonts\LineIcons.woff2" />
+    <Content Include="ML\assets\images\bg-themes\body-background-1.webp" />
+    <None Include="packages.config" />
+    <Content Include="public_users\Site1.Master" />
+    <Content Include="public_users\assets\fonts\boxicons.eot" />
+    <Content Include="public_users\assets\fonts\boxicons.ttf" />
+    <Content Include="public_users\assets\fonts\boxicons.woff" />
+    <Content Include="public_users\assets\fonts\boxicons.woff2" />
+    <Content Include="public_users\assets\fonts\LineIcons.eot" />
+    <Content Include="public_users\assets\fonts\LineIcons.ttf" />
+    <Content Include="public_users\assets\fonts\LineIcons.woff" />
+    <Content Include="public_users\assets\fonts\LineIcons.woff2" />
+    <Content Include="public_users\assets\images\bg-themes\body-background-1.webp" />
+    <Content Include="User\assets\fonts\boxicons.eot" />
+    <Content Include="User\assets\fonts\boxicons.ttf" />
+    <Content Include="User\assets\fonts\boxicons.woff" />
+    <Content Include="User\assets\fonts\boxicons.woff2" />
+    <Content Include="User\assets\fonts\LineIcons.eot" />
+    <Content Include="User\assets\fonts\LineIcons.ttf" />
+    <Content Include="User\assets\fonts\LineIcons.woff" />
+    <Content Include="User\assets\fonts\LineIcons.woff2" />
+    <Content Include="User\assets\images\bg-themes\body-background-1.webp" />
+    <Content Include="User\Site2.Master" />
+    <Content Include="User\Site3.Master" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BLL_sum\BLL_sum.csproj">
+      <Project>{da9ab339-b295-4c28-8aa6-9e3cb3598198}</Project>
+      <Name>BLL_sum</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DAL_sum\DAL_sum.csproj">
+      <Project>{2d547049-4433-4760-941d-a4b020e0636b}</Project>
+      <Name>DAL_sum</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>60452</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44307/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

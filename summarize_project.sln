@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35707.178
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "summarize_project", "summarize_project\summarize_project.csproj", "{F3EF1BEF-6B32-4483-A322-BAE58831750C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BLL_sum", "BLL_sum\BLL_sum.csproj", "{DA9AB339-B295-4C28-8AA6-9E3CB3598198}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL_sum", "DAL_sum\DAL_sum.csproj", "{2D547049-4433-4760-941D-A4B020E0636B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F3EF1BEF-6B32-4483-A322-BAE58831750C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F3EF1BEF-6B32-4483-A322-BAE58831750C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F3EF1BEF-6B32-4483-A322-BAE58831750C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F3EF1BEF-6B32-4483-A322-BAE58831750C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DA9AB339-B295-4C28-8AA6-9E3CB3598198}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA9AB339-B295-4C28-8AA6-9E3CB3598198}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA9AB339-B295-4C28-8AA6-9E3CB3598198}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA9AB339-B295-4C28-8AA6-9E3CB3598198}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2D547049-4433-4760-941D-A4B020E0636B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D547049-4433-4760-941D-A4B020E0636B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2D547049-4433-4760-941D-A4B020E0636B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2D547049-4433-4760-941D-A4B020E0636B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
